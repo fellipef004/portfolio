@@ -1,0 +1,40 @@
+# Credi Control — servidor de avisos push (Cloudflare Workers, plano gratuito)
+name = "credi-control-avisos"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# Arquivos do PWA (pasta public/) servidos pelo próprio Worker.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# KV onde ficam aparelhos, assinaturas e a lista mínima de cobranças.
+# Criar uma vez com:
+#   npx wrangler kv namespace create AVISOS_KV
+# e colar o id retornado abaixo (substituindo o placeholder).
+[[kv_namespaces]]
+binding = "AVISOS_KV"
+id = "COLE_AQUI_O_ID_DO_KV"
+
+# Cron de hora em hora (UTC). O handler só age às 8h/12h/16h/20h de
+# America/Sao_Paulo, conferindo o fuso por dentro — assim não quebra
+# se o horário de verão voltar. (Hoje, sem horário de verão, esses
+# horários são 11h/15h/19h/23h UTC.)
+[triggers]
+crons = ["0 * * * *"]
+
+[vars]
+# E-mail de contato exigido pelo padrão VAPID (trocar pelo do Fellipe).
+VAPID_SUBJECT = "mailto:seu-email@example.com"
+# Remetente dos e-mails de recuperação de senha (Brevo). Tem que ser o
+# e-mail verificado na conta Brevo do Fellipe — trocar pelo dele.
+EMAIL_FROM = "contato@example.com"
+
+# Segredos (NÃO vão neste arquivo):
+#   npx wrangler secret put VAPID_PUBLIC_KEY
+#   npx wrangler secret put VAPID_PRIVATE_KEY
+#   npx wrangler secret put BREVO_API_KEY
+# Gere o par VAPID com: node scripts/gerar-vapid.mjs
+# A chave da Brevo vem do painel dela (SMTP & API → API Keys).
+# Sem BREVO_API_KEY, a recuperação por e-mail responde 503 e o
+# restante do servidor (avisos) continua funcionando normalmente.

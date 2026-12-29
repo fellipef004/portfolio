@@ -1,0 +1,34 @@
+# Banco de dados e backups (dados reais nunca sobem)
+*.db
+*.sqlite
+*.sqlite3
+backup*.json
+*backup*.json
+
+# Assinatura Android
+*.keystore
+*.jks
+*.idsig
+
+# Compilados e builds
+*.apk
+*.aab
+*.exe
+dist/
+build/
+__pycache__/
+*.pyc
+
+# Node / Cloudflare
+node_modules/
+.wrangler/
+.dev.vars
+*.secret
+.env
+.env.*
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

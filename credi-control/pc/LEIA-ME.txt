@@ -1,0 +1,79 @@
+CREDI CONTROL — VERSÃO PROGRAMA (PC)
+====================================
+
+Programa de verdade: abre em janela própria, com ícone, sem abrir navegador.
+Mesma cara e mesmas funções do aplicativo do celular (visual premium,
+com/sem amortização, adiantamento, calendário, extrato em PDF, backup).
+
+COMO GERAR O PROGRAMA (uma vez só, no seu PC Windows)
+-----------------------------------------------------
+1. Se ainda não tem o Python: baixe em python.org, instale e MARQUE a
+   caixinha "Add Python to PATH" na primeira tela da instalação.
+2. Extraia esta pasta em qualquer lugar (Área de Trabalho, por exemplo).
+3. Dê dois cliques em  gerar-programa.bat  e espere terminar
+   (na primeira vez ele baixa o necessário; pode demorar alguns minutos).
+4. O programa sai na pasta  dist  com o nome  Credi Control.exe .
+5. Copie esse arquivo para onde quiser — inclusive para o computador do
+   seu tio. Ele não precisa instalar nada: dois cliques e abre.
+
+USO NO DIA A DIA
+----------------
+- Dois cliques no "Credi Control.exe" e o programa abre na janela dele.
+- Na primeira abertura ele pede a criação do usuário (com e-mail e a
+  senha de administrador do Fellipe, igual ao celular).
+- Os dados ficam no arquivo  credi_control.db , criado ao lado do
+  programa. NÃO apague esse arquivo. Para levar os dados para outro
+  computador, copie o .exe junto com o credi_control.db — ou use o
+  backup .json em Configurações (serve também para trazer os dados do
+  celular para o PC e vice-versa).
+- Extrato em PDF: em Extrato, botão de baixar/imprimir; na janela que
+  abre, escolha "Microsoft Print to PDF" para salvar o arquivo.
+- Vencimento mensal, a cada 30 dias ou a cada 10 dias: no cadastro do
+  empréstimo, escolha no campo "Vencimento". A data pode ser escolhida
+  clicando no botão de calendário ao lado do campo (ou digitando
+  dd/mm/aaaa).
+NOTIFICAÇÃO NA ÁREA DE TRABALHO (8H + ATRASADOS A CADA 4H)
+---------------------------------------------------------
+- Às 8h da manhã, aparece uma notificação do Credi Control no canto
+  da área de trabalho do Windows avisando quem vence hoje, ex.:
+  "Hoje é dia de vencimento do cliente Cláudio — R$ 550,00, parcela 3".
+- Se vencer e não pagar, o aviso repete a cada 4 horas em horário
+  comercial (8h, 12h, 16h e 20h), ex.: "Cliente Cláudio está com
+  pagamento atrasado — R$ 550,00, venceu dia 20/12/2026, parcela 3".
+  Para de avisar quando você marcar a parcela/cobrança como paga.
+  De madrugada não avisa.
+- Funciona mesmo com o programa fechado. Se o computador estiver
+  desligado na hora do aviso, ele aparece quando você ligar.
+- Você não precisa configurar nada: na primeira vez que o programa
+  abre, ele agenda esse aviso sozinho no Windows (fica uma tarefa
+  chamada "Credi Control - aviso de recebimento" no Agendador de
+  Tarefas) e cria o atalho "Credi Control" no Menu Iniciar, para a
+  notificação sair com o nome e o ícone certos.
+- Quer conferir na hora? Dentro do programa, vá em Configurações e
+  clique em "Testar notificação": sai uma notificação de teste na
+  área de trabalho na mesma hora. Lá também dá para ligar e desligar
+  os avisos quando quiser.
+- A notificação de teste não apareceu? Quase sempre é o Windows
+  segurando os avisos. Confira duas coisas:
+  1. O "Não perturbe" (Assistente de foco) pode estar ligado — ele
+     esconde as notificações. Desligue em Configurações do Windows >
+     Sistema > Notificações (ou no ícone do sino, perto do relógio).
+  2. Na mesma tela (Configurações do Windows > Sistema >
+     Notificações), veja se as notificações estão ligadas no geral e
+     para o Credi Control.
+  Mesmo quando o aviso não pula na tela, ele costuma ficar guardado
+  na Central de Notificações (ícone do sino, no canto perto do
+  relógio).
+
+OBSERVAÇÕES
+-----------
+- Precisa do Windows 10 ou 11 (a janela usa o WebView2, que já vem neles).
+- Se o Windows mostrar um aviso azul de "aplicativo não reconhecido" na
+  primeira abertura, clique em "Mais informações" e depois em
+  "Executar assim mesmo". Isso acontece porque o programa foi gerado no
+  seu próprio PC, sem assinatura de empresa.
+- A versão antiga (que abria no navegador) continua guardada como reserva;
+  esta aqui é a principal agora. As duas usam o mesmo arquivo de dados.
+
+Criado por Fellipe Gadelha
+© 2026 Fellipe Gadelha. Todos os direitos reservados.

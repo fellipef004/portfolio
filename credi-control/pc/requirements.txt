@@ -1,0 +1,2 @@
+# O Credi Control roda só com a biblioteca padrão do Python — nada para instalar.
+# O PyInstaller (instalado pelo build_exe.bat) serve apenas para gerar o .exe.
